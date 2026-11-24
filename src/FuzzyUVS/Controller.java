@@ -96,12 +96,12 @@ public class Controller {
 
         DataFuzzy yellow = new DataFuzzy();
         yellow.SetName("Yellow");
-        red.SetValue(0.0F);
+        yellow.SetValue(0.0F);
         pn.ConstantPlaceList.add(yellow);
 
         DataFuzzy green = new DataFuzzy();
         green.SetName("Green");
-        red.SetValue(1.0F);
+        green.SetValue(1.0F);
         pn.ConstantPlaceList.add(green);
 
         //Integer Places
@@ -139,13 +139,11 @@ public class Controller {
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL2"));
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL3"));
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL4"));
+        grdTini.Activations.add(new Activation(tini, "ini", TransitionOperation.Move, "r1r2r3r4"));
 
         tini.GuardMappingList.add(grdTini);
         tini.Delay = 0;
         pn.Transitions.add(tini);
-
-        System.out.println("Controller started \n ------------------------------");
-        pn.Delay = 3000;
 
         //T1 --------------------------------------------
         PetriTransition t1 = new PetriTransition(pn);
@@ -172,6 +170,7 @@ public class Controller {
         PetriTransition t2 = new PetriTransition(pn);
         t2.TransitionName = "T2";
         t2.InputPlaceName.add("g1r2r3r4");
+        t2.InputPlaceName.add("d1");
 
         Condition T2Ct1 = new Condition(t2, "g1r2r3r4", TransitionCondition.NotNull);
         Condition T2Ct2 = new Condition(t2, "d1", TransitionCondition.NotNull);
@@ -183,15 +182,15 @@ public class Controller {
         ArrayList<PlaceNameWithWeight> inputT2 = new ArrayList<>();
         inputT2.add(new PlaceNameWithWeight("g1r2r3r4", 1F));
         ArrayList<String> outputT2 = new ArrayList<>();
-        outputT1.add("y1r2r3r4");
+        outputT2.add("y1r2r3r4");
 
         grdT2.Activations.add(new Activation(t2, flrs_move, inputT2, TransitionOperation.FLRS, outputT2));
-        grdT2.Activations.add(new Activation(t2, "Green", TransitionOperation.SendOverNetwork, "P_TL1"));
+        grdT2.Activations.add(new Activation(t2, "Yellow", TransitionOperation.SendOverNetwork, "P_TL1"));
+        grdT2.Activations.add(new Activation(t2, "d1", TransitionOperation.Move, "d1"));
+        grdT2.Activations.add(new Activation(t2, "d1", TransitionOperation.DynamicDelay, ""));
 
         t2.GuardMappingList.add(grdT2);
-        t2.Delay = 5;
         pn.Transitions.add(t2);
-
 
         //T3 --------------------------------------------
         PetriTransition t3 = new PetriTransition(pn);
@@ -199,8 +198,6 @@ public class Controller {
         t3.InputPlaceName.add("y1r2r3r4");
 
         Condition T3Ct1 = new Condition(t3, "y1r2r3r4", TransitionCondition.NotNull);
-        Condition T3Ct2 = new Condition(t3, "d2", TransitionCondition.NotNull);
-        T3Ct1.SetNextCondition(LogicConnector.AND, T3Ct2);
 
         GuardMapping grdT3 = new GuardMapping();
         grdT3.condition = T3Ct1;
@@ -208,40 +205,161 @@ public class Controller {
         ArrayList<PlaceNameWithWeight> inputT3 = new ArrayList<>();
         inputT3.add(new PlaceNameWithWeight("y1r2r3r4", 1F));
         ArrayList<String> outputT3 = new ArrayList<>();
-        outputT1.add("r1g2r3r4");
+        outputT3.add("r1g2r3r4");
 
         grdT3.Activations.add(new Activation(t3, flrs_move, inputT3, TransitionOperation.FLRS, outputT3));
+        grdT3.Activations.add(new Activation(t3, "Red", TransitionOperation.SendOverNetwork, "P_TL1"));
         grdT3.Activations.add(new Activation(t3, "Green", TransitionOperation.SendOverNetwork, "P_TL2"));
 
         t3.GuardMappingList.add(grdT3);
         t3.Delay = 5;
         pn.Transitions.add(t3);
 
-
-        //TO DO: Finish this, not the whole transition is right
         //T4 --------------------------------------------
         PetriTransition t4 = new PetriTransition(pn);
         t4.TransitionName = "T4";
-        t4.InputPlaceName.add("r1y2r3r4");
+        t4.InputPlaceName.add("r1g2r3r4");
+        t4.InputPlaceName.add("d2");
 
-        Condition T4Ct1 = new Condition(t4, "r1y2r3r4", TransitionCondition.NotNull);
-        Condition T4Ct2 = new Condition(t4, "d1", TransitionCondition.NotNull);
+        Condition T4Ct1 = new Condition(t4, "r1g2r3r4", TransitionCondition.NotNull);
+        Condition T4Ct2 = new Condition(t4, "d2", TransitionCondition.NotNull);
         T4Ct1.SetNextCondition(LogicConnector.AND, T4Ct2);
 
-        GuardMapping grdT2 = new GuardMapping();
-        grdT2.condition = T4Ct1;
+        GuardMapping grdT4 = new GuardMapping();
+        grdT4.condition = T4Ct1;
 
-        ArrayList<PlaceNameWithWeight> inputT2 = new ArrayList<>();
-        inputT2.add(new PlaceNameWithWeight("g1r2r3r4", 1F));
-        ArrayList<String> outputT2 = new ArrayList<>();
-        outputT1.add("r1y2r3r4");
+        ArrayList<PlaceNameWithWeight> inputT4 = new ArrayList<>();
+        inputT4.add(new PlaceNameWithWeight("r1g2r3r4", 1F));
+        ArrayList<String> outputT4 = new ArrayList<>();
+        outputT4.add("r1y2r3r4");
 
-        grdT2.Activations.add(new Activation(t4, flrs_move, inputT2, TransitionOperation.FLRS, outputT2));
-        grdT2.Activations.add(new Activation(t4, "Green", TransitionOperation.SendOverNetwork, "P_TL1"));
+        grdT4.Activations.add(new Activation(t4, flrs_move, inputT4, TransitionOperation.FLRS, outputT4));
+        grdT4.Activations.add(new Activation(t4, "Yellow", TransitionOperation.SendOverNetwork, "P_TL2"));
+        grdT4.Activations.add(new Activation(t4, "d2", TransitionOperation.Move, "d2"));
+        grdT4.Activations.add(new Activation(t4, "d2", TransitionOperation.DynamicDelay, ""));
 
-        t4.GuardMappingList.add(grdT2);
-        t4.Delay = 5;
+        t4.GuardMappingList.add(grdT4);
         pn.Transitions.add(t4);
+
+        //T5 --------------------------------------------
+        PetriTransition t5 = new PetriTransition(pn);
+        t5.TransitionName = "T5";
+        t5.InputPlaceName.add("r1y2r3r4");
+
+        Condition T5Ct1 = new Condition(t5, "r1y2r3r4", TransitionCondition.NotNull);
+
+        GuardMapping grdT5 = new GuardMapping();
+        grdT5.condition = T5Ct1;
+
+        ArrayList<PlaceNameWithWeight> inputT5 = new ArrayList<>();
+        inputT5.add(new PlaceNameWithWeight("r1y2r3r4", 1F));
+        ArrayList<String> outputT5 = new ArrayList<>();
+        outputT5.add("r1r2g3r4");
+
+        grdT5.Activations.add(new Activation(t5, flrs_move, inputT5, TransitionOperation.FLRS, outputT5));
+        grdT5.Activations.add(new Activation(t5, "Red", TransitionOperation.SendOverNetwork, "P_TL2"));
+        grdT5.Activations.add(new Activation(t5, "Green", TransitionOperation.SendOverNetwork, "P_TL3"));
+
+        t5.GuardMappingList.add(grdT5);
+        t5.Delay = 5;
+        pn.Transitions.add(t5);
+
+        //T6 --------------------------------------------
+        PetriTransition t6 = new PetriTransition(pn);
+        t6.TransitionName = "T6";
+        t6.InputPlaceName.add("r1r2g3r4");
+        t6.InputPlaceName.add("d3");
+
+        Condition T6Ct1 = new Condition(t6, "r1r2g3r4", TransitionCondition.NotNull);
+        Condition T6Ct2 = new Condition(t6, "d3", TransitionCondition.NotNull);
+        T6Ct1.SetNextCondition(LogicConnector.AND, T6Ct2);
+
+        GuardMapping grdT6 = new GuardMapping();
+        grdT6.condition = T6Ct1;
+
+        ArrayList<PlaceNameWithWeight> inputT6 = new ArrayList<>();
+        inputT6.add(new PlaceNameWithWeight("r1r2g3r4", 1F));
+        ArrayList<String> outputT6 = new ArrayList<>();
+        outputT6.add("r1r2y3r4");
+
+        grdT6.Activations.add(new Activation(t6, flrs_move, inputT6, TransitionOperation.FLRS, outputT6));
+        grdT6.Activations.add(new Activation(t6, "Yellow", TransitionOperation.SendOverNetwork, "P_TL3"));
+        grdT6.Activations.add(new Activation(t6, "d3", TransitionOperation.Move, "d3"));
+        grdT6.Activations.add(new Activation(t6, "d3", TransitionOperation.DynamicDelay, ""));
+
+        t6.GuardMappingList.add(grdT6);
+        pn.Transitions.add(t6);
+
+        //T7 --------------------------------------------
+        PetriTransition t7 = new PetriTransition(pn);
+        t7.TransitionName = "T7";
+        t7.InputPlaceName.add("r1r2y3r4");
+
+        Condition T7Ct1 = new Condition(t7, "r1r2y3r4", TransitionCondition.NotNull);
+
+        GuardMapping grdT7 = new GuardMapping();
+        grdT7.condition = T7Ct1;
+
+        ArrayList<PlaceNameWithWeight> inputT7 = new ArrayList<>();
+        inputT7.add(new PlaceNameWithWeight("r1r2y3r4", 1F));
+        ArrayList<String> outputT7 = new ArrayList<>();
+        outputT7.add("r1r2r3g4");
+
+        grdT7.Activations.add(new Activation(t7, flrs_move, inputT7, TransitionOperation.FLRS, outputT7));
+        grdT7.Activations.add(new Activation(t7, "Red", TransitionOperation.SendOverNetwork, "P_TL3"));
+        grdT7.Activations.add(new Activation(t7, "Green", TransitionOperation.SendOverNetwork, "P_TL4"));
+
+        t7.GuardMappingList.add(grdT7);
+        t7.Delay = 5;
+        pn.Transitions.add(t7);
+
+        //T8 --------------------------------------------
+        PetriTransition t8 = new PetriTransition(pn);
+        t8.TransitionName = "T8";
+        t8.InputPlaceName.add("r1r2r3g4");
+        t8.InputPlaceName.add("d4");
+
+        Condition T8Ct1 = new Condition(t8, "r1r2r3g4", TransitionCondition.NotNull);
+        Condition T8Ct2 = new Condition(t8, "d4", TransitionCondition.NotNull);
+        T8Ct1.SetNextCondition(LogicConnector.AND, T8Ct2);
+
+        GuardMapping grdT8 = new GuardMapping();
+        grdT8.condition = T8Ct1;
+
+        ArrayList<PlaceNameWithWeight> inputT8 = new ArrayList<>();
+        inputT8.add(new PlaceNameWithWeight("r1r2r3g4", 1F));
+        ArrayList<String> outputT8 = new ArrayList<>();
+        outputT8.add("r1r2r3y4");
+
+        grdT8.Activations.add(new Activation(t8, flrs_move, inputT8, TransitionOperation.FLRS, outputT8));
+        grdT8.Activations.add(new Activation(t8, "Yellow", TransitionOperation.SendOverNetwork, "P_TL4"));
+        grdT8.Activations.add(new Activation(t8, "d4", TransitionOperation.Move, "d4"));
+        grdT8.Activations.add(new Activation(t8, "d4", TransitionOperation.DynamicDelay, ""));
+
+        t8.GuardMappingList.add(grdT8);
+        pn.Transitions.add(t8);
+
+        //T9 --------------------------------------------
+        PetriTransition t9 = new PetriTransition(pn);
+        t9.TransitionName = "T9";
+        t9.InputPlaceName.add("r1r2r3y4");
+
+        Condition T9Ct1 = new Condition(t9, "r1r2r3y4", TransitionCondition.NotNull);
+
+        GuardMapping grdT9 = new GuardMapping();
+        grdT9.condition = T9Ct1;
+
+        ArrayList<PlaceNameWithWeight> inputT9 = new ArrayList<>();
+        inputT9.add(new PlaceNameWithWeight("r1r2r3y4", 1F));
+        ArrayList<String> outputT9 = new ArrayList<>();
+        outputT9.add("r1r2r3r4");
+
+        grdT9.Activations.add(new Activation(t9, flrs_move, inputT9, TransitionOperation.FLRS, outputT9));
+        grdT9.Activations.add(new Activation(t9, "Red", TransitionOperation.SendOverNetwork, "P_TL4"));
+
+        t9.GuardMappingList.add(grdT9);
+        t9.Delay = 5;
+        pn.Transitions.add(t9);
 
         System.out.println("Controller started \n ------------------------------");
         pn.Delay = 3000;
