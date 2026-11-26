@@ -4,10 +4,7 @@ import Components.*;
 import DataObjects.DataFuzzy;
 import DataObjects.DataInteger;
 import DataObjects.DataTransfer;
-import DataOnly.FLRS;
-import DataOnly.FV;
-import DataOnly.PlaceNameWithWeight;
-import DataOnly.TransferOperation;
+import DataOnly.*;
 import Enumerations.FZ;
 import Enumerations.LogicConnector;
 import Enumerations.TransitionCondition;
@@ -27,12 +24,13 @@ public class Controller {
         //InitPlace
         DataFuzzy ini = new DataFuzzy();
         ini.SetName("ini");
-        ini.SetValue(1.0F);
+        ini.SetValue(new Fuzzy(-1.0F));
         pn.PlaceList.add(ini);
 
         //TraficLight places
         DataFuzzy r1r2r3r4 = new DataFuzzy();
         r1r2r3r4.SetName("r1r2r3r4");
+        r1r2r3r4.SetValue(new Fuzzy(0.0F));
         pn.PlaceList.add(r1r2r3r4);
 
         DataFuzzy g1r2r3r4 = new DataFuzzy();
@@ -91,17 +89,17 @@ public class Controller {
         //Color places
         DataFuzzy red = new DataFuzzy();
         red.SetName("Red");
-        red.SetValue(-1.0F);
+        red.SetValue(new Fuzzy(-1.0F));
         pn.ConstantPlaceList.add(red);
 
         DataFuzzy yellow = new DataFuzzy();
         yellow.SetName("Yellow");
-        yellow.SetValue(0.0F);
+        yellow.SetValue(new Fuzzy(1.0F));
         pn.ConstantPlaceList.add(yellow);
 
         DataFuzzy green = new DataFuzzy();
         green.SetName("Green");
-        green.SetValue(1.0F);
+        green.SetValue(new Fuzzy(0.0F));
         pn.ConstantPlaceList.add(green);
 
         //Integer Places
@@ -139,7 +137,7 @@ public class Controller {
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL2"));
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL3"));
         grdTini.Activations.add(new Activation(tini, "Red", TransitionOperation.SendOverNetwork, "P_TL4"));
-        grdTini.Activations.add(new Activation(tini, "ini", TransitionOperation.Move, "r1r2r3r4"));
+        //grdTini.Activations.add(new Activation(tini, "ini", TransitionOperation.Move, "r1r2r3r4"));
 
         tini.GuardMappingList.add(grdTini);
         tini.Delay = 0;
@@ -190,6 +188,7 @@ public class Controller {
         grdT2.Activations.add(new Activation(t2, "d1", TransitionOperation.DynamicDelay, ""));
 
         t2.GuardMappingList.add(grdT2);
+        t2.Delay = 5;
         pn.Transitions.add(t2);
 
         //T3 --------------------------------------------
@@ -239,6 +238,7 @@ public class Controller {
         grdT4.Activations.add(new Activation(t4, "d2", TransitionOperation.DynamicDelay, ""));
 
         t4.GuardMappingList.add(grdT4);
+        t4.Delay = 5;
         pn.Transitions.add(t4);
 
         //T5 --------------------------------------------
@@ -288,6 +288,7 @@ public class Controller {
         grdT6.Activations.add(new Activation(t6, "d3", TransitionOperation.DynamicDelay, ""));
 
         t6.GuardMappingList.add(grdT6);
+        t6.Delay = 5;
         pn.Transitions.add(t6);
 
         //T7 --------------------------------------------
@@ -337,6 +338,7 @@ public class Controller {
         grdT8.Activations.add(new Activation(t8, "d4", TransitionOperation.DynamicDelay, ""));
 
         t8.GuardMappingList.add(grdT8);
+        t8.Delay = 5;
         pn.Transitions.add(t8);
 
         //T9 --------------------------------------------

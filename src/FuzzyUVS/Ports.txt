@@ -7,3 +7,4 @@ Lanes and ports:
     AlleySt: 1085
     Roundabout: 1086
     Controller: 1087
+    Supervisor: 1088
