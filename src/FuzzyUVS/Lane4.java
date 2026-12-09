@@ -58,6 +58,11 @@ public class Lane4 {
         p_o.Value = new TransferOperation("localhost","1080","P_i4");
         pn.PlaceList.add(p_o);
 
+        DataTransfer f4 = new DataTransfer();
+        f4.SetName("F4");
+        f4.Value = new TransferOperation("localhost", "1088", "F4");
+        pn.PlaceList.add(f4);
+
         // =================================================================
         // PART 2: EXIT LANE PLACES
         // =================================================================
@@ -109,6 +114,7 @@ public class Lane4 {
         OutputT2.add("P_l2");
 
         grdT2.Activations.add(new Activation(t2, flrs_move, inputT2, TransitionOperation.FLRS, OutputT2));
+        grdT2.Activations.add(new Activation(t2, "P_l", TransitionOperation.SendOverNetwork, "F4"));
         t2.GuardMappingList.add(grdT2);
 
         t2.Delay = 0;
